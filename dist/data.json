@@ -1,5 +1,5 @@
 {
-  "checked": "2026-11-14",
+  "checked": "2026-11-21",
   "fixtures": [
     {
       "date": "2026-09-11",
@@ -123,7 +123,10 @@
       "type": "competitie",
       "home": "Paradijske ('t)",
       "away": "De Zwaluw",
-      "score": null,
+      "score": {
+        "home": 10,
+        "away": 8
+      },
       "url": "https://www.atc-tafelvoetbal.be/wedstrijden/3031",
       "venue": "Paradijs",
       "address": "Mechelbaan 725, 2580 Peulis (Putte)"
@@ -268,11 +271,11 @@
       "ranking": "2P",
       "url": "https://www.atc-tafelvoetbal.be/players/139",
       "display": "Tseng-sing Choi",
-      "points": 19,
+      "points": 22,
       "photo": "assets/players/tseng-sing-choi.png",
       "crown": "assets/players/tseng-sing-choi-kroon.png",
       "played": true,
-      "games": 8
+      "games": 9
     },
     {
       "name": "K. Lesaffre",
@@ -280,11 +283,11 @@
       "ranking": "2P",
       "url": "https://www.atc-tafelvoetbal.be/players/554",
       "display": "Kristof Lesaffre",
-      "points": 27,
+      "points": 30,
       "photo": "assets/players/kristof-lesaffre.png",
       "crown": "assets/players/kristof-lesaffre-kroon.png",
       "played": true,
-      "games": 8
+      "games": 9
     },
     {
       "name": "J. Peeters",
@@ -292,11 +295,11 @@
       "ranking": "2P",
       "url": "https://www.atc-tafelvoetbal.be/players/759",
       "display": "Jeroen Peeters",
-      "points": 25,
+      "points": 28,
       "photo": "assets/players/jeroen-peeters.png",
       "crown": "assets/players/jeroen-peeters-kroon.png",
       "played": true,
-      "games": 9
+      "games": 10
     },
     {
       "name": "G. Jacobs",
@@ -304,11 +307,11 @@
       "ranking": "1P",
       "url": "https://www.atc-tafelvoetbal.be/players/483",
       "display": "Gregory Jacobs",
-      "points": 15,
+      "points": 17,
       "photo": "assets/players/gregory-jacobs.png",
       "crown": "assets/players/gregory-jacobs-kroon.png",
       "played": true,
-      "games": 7
+      "games": 8
     },
     {
       "name": "P. Godefroy",
@@ -316,11 +319,11 @@
       "ranking": "2P",
       "url": "https://www.atc-tafelvoetbal.be/players/403",
       "display": "Paul Godefroy",
-      "points": 2,
+      "points": 5,
       "photo": "assets/players/paul-godefroy.png",
       "crown": "assets/players/paul-godefroy-kroon.png",
       "played": true,
-      "games": 3
+      "games": 4
     },
     {
       "name": "D. Loos",
@@ -376,11 +379,11 @@
       "ranking": "3P",
       "url": "https://www.atc-tafelvoetbal.be/players/1352",
       "display": "Dave Van Mol",
-      "points": 14,
+      "points": 16,
       "photo": "assets/players/dave-van-mol.png",
       "crown": "assets/players/dave-van-mol-kroon.png",
       "played": true,
-      "games": 7
+      "games": 8
     }
   ],
   "standings": {
@@ -388,49 +391,60 @@
       {
         "rank": 1,
         "team": "NXT",
-        "points": 10,
-        "played": 5,
-        "won": 5,
+        "points": 12,
+        "played": 6,
+        "won": 6,
         "drawn": 0,
         "lost": 0,
-        "sets": 46,
+        "sets": 52,
         "previous": "Nieuw"
       },
       {
         "rank": 2,
-        "team": "Roadhouse",
+        "team": "Foosforce",
         "points": 10,
-        "played": 5,
+        "played": 6,
         "won": 5,
         "drawn": 0,
-        "lost": 0,
-        "sets": 38,
-        "previous": "1A · 5e"
+        "lost": 1,
+        "sets": 52,
+        "previous": "1A · 1e"
       },
       {
         "rank": 3,
-        "team": "Foosforce",
-        "points": 8,
-        "played": 5,
-        "won": 4,
+        "team": "Roadhouse",
+        "points": 10,
+        "played": 6,
+        "won": 5,
         "drawn": 0,
         "lost": 1,
-        "sets": 40,
-        "previous": "1A · 1e"
+        "sets": 32,
+        "previous": "1A · 5e"
       },
       {
         "rank": 4,
         "team": "Zenakalm",
         "points": 8,
-        "played": 5,
+        "played": 6,
         "won": 4,
         "drawn": 0,
-        "lost": 1,
-        "sets": 30,
+        "lost": 2,
+        "sets": 18,
         "previous": "2A · 1e"
       },
       {
         "rank": 5,
+        "team": "BP Ratten",
+        "points": 6,
+        "played": 6,
+        "won": 3,
+        "drawn": 0,
+        "lost": 3,
+        "sets": 2,
+        "previous": "1A · 4e"
+      },
+      {
+        "rank": 6,
         "team": "Halverwegen",
         "points": 5,
         "played": 5,
@@ -441,25 +455,14 @@
         "previous": "1A · 6e"
       },
       {
-        "rank": 6,
-        "team": "BP Ratten",
-        "points": 4,
-        "played": 5,
-        "won": 2,
-        "drawn": 0,
-        "lost": 3,
-        "sets": -6,
-        "previous": "1A · 4e"
-      },
-      {
         "rank": 7,
         "team": "Y&O",
         "points": 3,
-        "played": 5,
+        "played": 6,
         "won": 1,
         "drawn": 1,
-        "lost": 3,
-        "sets": -32,
+        "lost": 4,
+        "sets": -40,
         "previous": "1A · 7e"
       },
       {
@@ -475,25 +478,25 @@
       },
       {
         "rank": 9,
-        "team": "De Zwaluw",
-        "points": 0,
-        "played": 5,
-        "won": 0,
+        "team": "Paradijske ('t)",
+        "points": 2,
+        "played": 6,
+        "won": 1,
         "drawn": 0,
         "lost": 5,
-        "sets": -42,
-        "previous": "1A · 8e"
+        "sets": -50,
+        "previous": "2A · 2e"
       },
       {
         "rank": 10,
-        "team": "Paradijske ('t)",
+        "team": "De Zwaluw",
         "points": 0,
-        "played": 5,
+        "played": 6,
         "won": 0,
         "drawn": 0,
-        "lost": 5,
-        "sets": -52,
-        "previous": "2A · 2e"
+        "lost": 6,
+        "sets": -44,
+        "previous": "1A · 8e"
       }
     ]
   },
