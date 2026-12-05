@@ -1,5 +1,5 @@
 {
-  "checked": "2026-11-28",
+  "checked": "2026-12-05",
   "fixtures": [
     {
       "date": "2026-09-11",
@@ -155,12 +155,32 @@
       "address": "Louis Van Regenmortellei 6, 2150 Borsbeek"
     },
     {
+      "date": "2026-12-11",
+      "type": "beker",
+      "home": "Y&O",
+      "away": "De Zwaluw",
+      "score": null,
+      "url": "https://www.atc-tafelvoetbal.be/wedstrijden/3642",
+      "venue": "'t Klaverke",
+      "address": "Dorp 2, 2861 Sint-Katelijne-Waver"
+    },
+    {
       "date": "2026-12-18",
       "type": "competitie",
       "home": "De Zwaluw",
       "away": "Zenakalm",
       "score": null,
       "url": "https://www.atc-tafelvoetbal.be/wedstrijden/3045",
+      "venue": "Café De Zwaluw",
+      "address": "Molenstraat 47, 2550 Kontich"
+    },
+    {
+      "date": "2027-01-08",
+      "type": "beker",
+      "home": "De Zwaluw",
+      "away": "Y&O",
+      "score": null,
+      "url": "https://www.atc-tafelvoetbal.be/wedstrijden/3644",
       "venue": "Café De Zwaluw",
       "address": "Molenstraat 47, 2550 Kontich"
     },
@@ -393,6 +413,28 @@
     "rows": [
       {
         "rank": 1,
+        "team": "Roadhouse",
+        "points": 14,
+        "played": 8,
+        "won": 7,
+        "drawn": 0,
+        "lost": 1,
+        "sets": 54,
+        "previous": "1A · 5e"
+      },
+      {
+        "rank": 2,
+        "team": "NXT",
+        "points": 14,
+        "played": 8,
+        "won": 7,
+        "drawn": 0,
+        "lost": 1,
+        "sets": 48,
+        "previous": "Nieuw"
+      },
+      {
+        "rank": 3,
         "team": "Foosforce",
         "points": 12,
         "played": 7,
@@ -403,91 +445,69 @@
         "previous": "1A · 1e"
       },
       {
-        "rank": 2,
-        "team": "NXT",
-        "points": 12,
-        "played": 7,
-        "won": 6,
-        "drawn": 0,
-        "lost": 1,
-        "sets": 44,
-        "previous": "Nieuw"
-      },
-      {
-        "rank": 3,
-        "team": "Roadhouse",
-        "points": 12,
-        "played": 7,
-        "won": 6,
-        "drawn": 0,
-        "lost": 1,
-        "sets": 40,
-        "previous": "1A · 5e"
-      },
-      {
         "rank": 4,
         "team": "BP Ratten",
-        "points": 8,
-        "played": 7,
-        "won": 4,
+        "points": 10,
+        "played": 8,
+        "won": 5,
         "drawn": 0,
         "lost": 3,
-        "sets": 12,
+        "sets": 22,
         "previous": "1A · 4e"
       },
       {
         "rank": 5,
         "team": "Zenakalm",
         "points": 8,
-        "played": 7,
+        "played": 8,
         "won": 4,
         "drawn": 0,
-        "lost": 3,
-        "sets": 8,
+        "lost": 4,
+        "sets": 4,
         "previous": "2A · 1e"
       },
       {
         "rank": 6,
         "team": "Halverwegen",
         "points": 7,
-        "played": 6,
+        "played": 7,
         "won": 3,
         "drawn": 1,
-        "lost": 2,
-        "sets": 16,
+        "lost": 3,
+        "sets": 2,
         "previous": "1A · 6e"
       },
       {
         "rank": 7,
         "team": "Y&O",
-        "points": 5,
-        "played": 7,
-        "won": 2,
+        "points": 7,
+        "played": 8,
+        "won": 3,
         "drawn": 1,
         "lost": 4,
-        "sets": -32,
+        "sets": -30,
         "previous": "1A · 7e"
       },
       {
         "rank": 8,
         "team": "Peeke Binne",
         "points": 2,
-        "played": 6,
+        "played": 7,
         "won": 1,
         "drawn": 0,
-        "lost": 5,
-        "sets": -30,
+        "lost": 6,
+        "sets": -40,
         "previous": "2A · 4e"
       },
       {
         "rank": 9,
         "team": "Paradijske ('t)",
         "points": 2,
-        "played": 7,
+        "played": 8,
         "won": 1,
         "drawn": 0,
-        "lost": 6,
-        "sets": -66,
+        "lost": 7,
+        "sets": -68,
         "previous": "2A · 2e"
       },
       {
@@ -513,20 +533,12 @@
       "type": "Inhaaldag"
     },
     {
-      "date": "2026-12-11",
-      "type": "Beker"
-    },
-    {
       "date": "2026-12-25",
       "type": "Inhaaldag"
     },
     {
       "date": "2027-01-01",
       "type": "Inhaaldag"
-    },
-    {
-      "date": "2027-01-08",
-      "type": "Beker"
     },
     {
       "date": "2027-02-05",
