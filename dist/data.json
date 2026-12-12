@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-05",
+  "checked": "2026-12-12",
   "fixtures": [
     {
       "date": "2026-09-11",
@@ -159,7 +159,10 @@
       "type": "beker",
       "home": "Y&O",
       "away": "De Zwaluw",
-      "score": null,
+      "score": {
+        "home": 8,
+        "away": 10
+      },
       "url": "https://www.atc-tafelvoetbal.be/wedstrijden/3642",
       "venue": "'t Klaverke",
       "address": "Dorp 2, 2861 Sint-Katelijne-Waver"
@@ -282,11 +285,11 @@
       "ranking": "2P",
       "url": "https://www.atc-tafelvoetbal.be/players/201",
       "display": "Peter De Bie",
-      "points": 18,
+      "points": 22,
       "photo": "assets/players/peter-de-bie.png",
       "crown": "assets/players/peter-de-bie-kroon.png",
       "played": true,
-      "games": 10
+      "games": 11
     },
     {
       "name": "T. Choi",
@@ -294,11 +297,11 @@
       "ranking": "2P",
       "url": "https://www.atc-tafelvoetbal.be/players/139",
       "display": "Tseng-sing Choi",
-      "points": 22,
+      "points": 26,
       "photo": "assets/players/tseng-sing-choi.png",
       "crown": "assets/players/tseng-sing-choi-kroon.png",
       "played": true,
-      "games": 10
+      "games": 11
     },
     {
       "name": "K. Lesaffre",
@@ -306,11 +309,11 @@
       "ranking": "2P",
       "url": "https://www.atc-tafelvoetbal.be/players/554",
       "display": "Kristof Lesaffre",
-      "points": 33,
+      "points": 35,
       "photo": "assets/players/kristof-lesaffre.png",
       "crown": "assets/players/kristof-lesaffre-kroon.png",
       "played": true,
-      "games": 10
+      "games": 11
     },
     {
       "name": "J. Peeters",
@@ -318,11 +321,11 @@
       "ranking": "2P",
       "url": "https://www.atc-tafelvoetbal.be/players/759",
       "display": "Jeroen Peeters",
-      "points": 28,
+      "points": 30,
       "photo": "assets/players/jeroen-peeters.png",
       "crown": "assets/players/jeroen-peeters-kroon.png",
       "played": true,
-      "games": 10
+      "games": 11
     },
     {
       "name": "G. Jacobs",
@@ -330,11 +333,11 @@
       "ranking": "1P",
       "url": "https://www.atc-tafelvoetbal.be/players/483",
       "display": "Gregory Jacobs",
-      "points": 20,
+      "points": 24,
       "photo": "assets/players/gregory-jacobs.png",
       "crown": "assets/players/gregory-jacobs-kroon.png",
       "played": true,
-      "games": 9
+      "games": 10
     },
     {
       "name": "P. Godefroy",
@@ -402,11 +405,11 @@
       "ranking": "3P",
       "url": "https://www.atc-tafelvoetbal.be/players/1352",
       "display": "Dave Van Mol",
-      "points": 18,
+      "points": 22,
       "photo": "assets/players/dave-van-mol.png",
       "crown": "assets/players/dave-van-mol-kroon.png",
       "played": true,
-      "games": 9
+      "games": 10
     }
   ],
   "standings": {
