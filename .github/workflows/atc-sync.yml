@@ -5,6 +5,11 @@ on:
     # Zaterdagmorgen: 07:17 in de winter, 08:17 in de zomer (Europe/Brussels).
     # Niet op :00 — GitHub dropt cronjobs vaak bij piekbelasting aan het uur.
     - cron: '17 6 * * 6'
+    # Vangnet: GitHub start geplande runs vaak uren te laat of slaat ze over
+    # (12/12/2026 liep er geen). Extra runs zaterdagavond en zondagochtend;
+    # zonder nieuwe ATC-data commit de job niets.
+    - cron: '43 17 * * 6'
+    - cron: '43 7 * * 0'
   workflow_dispatch:
 
 permissions:
