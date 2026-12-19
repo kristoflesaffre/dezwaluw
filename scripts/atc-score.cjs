@@ -399,14 +399,79 @@ function syncClubData(appSource, data) {
   return appSource.replace(/const clubData=\{[\s\S]*?\};/, `const clubData=${JSON.stringify(data)};`);
 }
 
-async function fetchPage(url, fetchImpl = fetch) {
-  const response = await fetchImpl(url, {
-    headers: { 'user-agent': USER_AGENT, accept: 'text/html' }
-  });
-  if (!response.ok) {
-    throw new Error(`ATC gaf ${response.status} voor ${url}`);
+// Eén netwerkhapering tussen GitHub en ATC liet de hele sync mislukken (19/12/2026: «fetch failed»).
+// Daarom: tot 4 pogingen per pagina, met 5 s, 20 s en 60 s wachten ertussen. Een pagina die niet
+// binnen 30 s antwoordt, telt als mislukte poging. Alleen tijdelijke fouten worden herhaald: geen
+// verbinding, time-out, 408, 429 en 5xx. Een 404 of 403 herhalen helpt niet en stopt meteen.
+const FETCH_RETRY_DELAYS_MS = [5000, 20000, 60000];
+const FETCH_TIMEOUT_MS = 30000;
+
+const NETWORK_REASONS = {
+  ENOTFOUND: 'adres niet gevonden (DNS)',
+  EAI_AGAIN: 'adres niet gevonden (DNS)',
+  ECONNREFUSED: 'verbinding geweigerd',
+  ECONNRESET: 'verbinding verbroken',
+  EPIPE: 'verbinding verbroken',
+  UND_ERR_SOCKET: 'verbinding verbroken',
+  ETIMEDOUT: 'te traag (time-out)',
+  UND_ERR_CONNECT_TIMEOUT: 'te traag (time-out)',
+  UND_ERR_HEADERS_TIMEOUT: 'te traag (time-out)',
+  UND_ERR_BODY_TIMEOUT: 'te traag (time-out)',
+  TimeoutError: 'te traag (time-out)',
+  AbortError: 'te traag (time-out)',
+  ENETUNREACH: 'netwerk onbereikbaar',
+  EHOSTUNREACH: 'netwerk onbereikbaar'
+};
+
+function describeFetchError(error) {
+  const cause = error?.cause;
+  const code = cause?.code || error?.code || cause?.name || error?.name || '';
+  const reason = NETWORK_REASONS[code] || (/CERT|SSL|TLS/i.test(code) ? 'beveiligde verbinding mislukt' : '');
+  const detail = cause?.message || error?.message || String(error);
+  return [reason, code && code !== reason ? code : '', reason ? '' : detail].filter(Boolean).join(', ');
+}
+
+function isTemporaryStatus(status) {
+  return status === 408 || status === 429 || status >= 500;
+}
+
+async function fetchPage(url, fetchImpl = fetch, {
+  retryDelaysMs = FETCH_RETRY_DELAYS_MS,
+  timeoutMs = FETCH_TIMEOUT_MS,
+  wait = sleep,
+  log = console.warn
+} = {}) {
+  const attempts = retryDelaysMs.length + 1;
+  let reason = '';
+  for (let attempt = 1; attempt <= attempts; attempt += 1) {
+    let response;
+    try {
+      response = await fetchImpl(url, {
+        headers: { 'user-agent': USER_AGENT, accept: 'text/html' },
+        signal: AbortSignal.timeout(timeoutMs)
+      });
+      if (response.ok) {
+        const html = await response.text();
+        if (attempt > 1) log(`ATC ${url}: gelukt bij poging ${attempt}.`);
+        return html;
+      }
+    } catch (error) {
+      response = null;
+      reason = describeFetchError(error);
+    }
+    if (response) {
+      if (!isTemporaryStatus(response.status)) {
+        throw new Error(`ATC gaf ${response.status} voor ${url}`);
+      }
+      reason = `ATC gaf ${response.status}`;
+    }
+    if (attempt < attempts) {
+      const delay = retryDelaysMs[attempt - 1];
+      log(`ATC ${url}: poging ${attempt} van ${attempts} mislukt (${reason}); opnieuw over ${Math.round(delay / 1000)} s.`);
+      await wait(delay);
+    }
   }
-  return response.text();
+  throw new Error(`Geen antwoord van ATC voor ${url} na ${attempts} pogingen: ${reason}`);
 }
 
 const fetchMatchHtml = fetchPage;
@@ -415,14 +480,14 @@ function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-async function collectMatchData(fixtures, { today = todayInBrussels(), fetchImpl = fetch, delayMs = 800 } = {}) {
+async function collectMatchData(fixtures, { today = todayInBrussels(), fetchImpl = fetch, delayMs = 800, retry } = {}) {
   const scoresByUrl = {};
   const venuesByUrl = {};
   const playerTotals = {};
   for (const fixture of fixtures) {
     const needsVenue = Boolean(fixture?.url) && (fixture.home === TEAM || fixture.away === TEAM) && (!fixture.venue || !fixture.address);
     if (!shouldFetchFixture(fixture, today) && !needsVenue) continue;
-    const html = await fetchPage(fixture.url, fetchImpl);
+    const html = await fetchPage(fixture.url, fetchImpl, retry);
     const score = parseAtcScore(html);
     if (score) scoresByUrl[fixture.url] = score;
     const venue = parseVenue(html);
@@ -438,15 +503,15 @@ async function collectScores(fixtures, options) {
   return scoresByUrl;
 }
 
-async function syncFromAtc(data, { today = todayInBrussels(), fetchImpl = fetch, delayMs = 800 } = {}) {
-  const clubHtml = await fetchPage(CLUB_URL, fetchImpl);
+async function syncFromAtc(data, { today = todayInBrussels(), fetchImpl = fetch, delayMs = 800, retry } = {}) {
+  const clubHtml = await fetchPage(CLUB_URL, fetchImpl, retry);
   if (delayMs) await sleep(delayMs);
-  const competitionHtml = await fetchPage(COMPETITION_URL, fetchImpl);
+  const competitionHtml = await fetchPage(COMPETITION_URL, fetchImpl, retry);
   if (delayMs) await sleep(delayMs);
   let next = applyCalendar(data, parseClubCalendar(clubHtml));
   next = applyRoster(next, parseClubPlayers(clubHtml));
   next = applyStandings(next, parseStandings(competitionHtml));
-  const matchData = await collectMatchData(next.fixtures, { today, fetchImpl, delayMs });
+  const matchData = await collectMatchData(next.fixtures, { today, fetchImpl, delayMs, retry });
   next = applyScores(next, matchData.scoresByUrl, today);
   next = applyVenues(next, matchData.venuesByUrl);
   next = applyPlayerTotals(next, matchData.playerTotals);
@@ -471,7 +536,9 @@ module.exports = {
   applyVenues,
   collectMatchData,
   collectScores,
+  describeFetchError,
   fetchMatchHtml,
+  fetchPage,
   formatDutchDate,
   parseAtcScore,
   parseClubCalendar,

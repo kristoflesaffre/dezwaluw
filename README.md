@@ -10,7 +10,7 @@ Data verified 2026-09-11 from:
 
 Scores, individual points and the 1A table come from ATC. `node scripts/update-scores.cjs` reads only De Zwaluw pages (`/clubs/186`, `/competition/35`, and `/wedstrijden/{id}` where De Zwaluw plays). It writes `dist/data.json`, keeps `clubData` in `dist/app.js` in sync, updates the standings markup, and rebuilds the ICS file. Do not invent scores, kick-off times, or cup qualification from empty cup dates.
 
-GitHub Action `.github/workflows/atc-sync.yml` runs that script on Saturday morning, with backup runs on Saturday evening and Sunday morning because GitHub often delays or skips scheduled runs (and manually via Actions → ATC-sync). A push to `main` publishes via Vercel. You can still run the script locally.
+GitHub Action `.github/workflows/atc-sync.yml` runs that script on Saturday morning, with backup runs on Saturday evening and Sunday morning because GitHub often delays or skips scheduled runs (and manually via Actions → ATC-sync). Each ATC page is tried up to four times (5 s, 20 s and 60 s apart) when the connection fails, takes longer than 30 s, or ATC answers 408, 429 or 5xx; a 404 or 403 stops at once. When it still fails, the error names the cause (DNS, connection refused or dropped, time-out). A push to `main` publishes via Vercel. You can still run the script locally.
 
 Generated swallow and Belgian wooden foosball imagery. Local fonts: Barlow Condensed and Manrope.
 
